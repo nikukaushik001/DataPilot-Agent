@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DataPilot – AI Data Analyst Agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-l">
+        <span class="logo">📊</span>
+        <div>
+          <h1>DataPilot</h1>
+          <div class="tag">Autonomous AI Data Analyst Agent (Python + Groq)</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="g" id="clr" title="Start a fresh conversation">New session</button>
+      </div>
+    </div>
+
+    <p class="sub">Ask questions about your data in plain English. The Python agent plans, runs deterministic tools, investigates anomalies, and explains the numbers.</p>
+
+    <div class="card">
+      <div class="row">
+        <span class="meta" id="ds">Loading dataset...</span>
+        <label class="g" style="cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px">
+          Upload CSV<input type="file" id="f" accept=".csv" hidden>
+        </label>
+        <button class="g" id="rs">Use sample sales data</button>
+      </div>
+      <div id="prev" style="margin-top:8px"></div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <div class="row">
+        <input type="text" id="q" placeholder="e.g. Which region earns the most revenue? (supports follow-ups)">
+        <button id="go">Ask Agent</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card" id="rc" style="display:none">
+      <div class="pipe" id="loop">
+        <span class="pipe-node">1. Query</span><span class="pipe-arr">→</span>
+        <span class="pipe-node">2. LLM Planner</span><span class="pipe-arr">→</span>
+        <span class="pipe-node">3. Tool Executor</span><span class="pipe-arr">→</span>
+        <span class="pipe-node">4. Verified Data</span><span class="pipe-arr">→</span>
+        <span class="pipe-node">5. Executive Report</span>
+      </div>
+
+      <details class="trace-wrap" open>
+        <summary>Agent reasoning &amp; tool trace (live)</summary>
+        <div id="trace" style="margin-top:6px"></div>
+      </details>
+
+      <div id="audit"></div>
+      <div id="chart"></div>
+      <div class="ans" id="ans" style="margin-top:10px"></div>
+      <div class="meta" id="tm" style="margin-top:8px"></div>
+
+      <div class="row" style="margin-top:8px">
+        <button class="g" id="cp">Copy report</button>
+        <button class="g" id="dl">Download report (.md)</button>
+      </div>
+      <div id="hist"></div>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
